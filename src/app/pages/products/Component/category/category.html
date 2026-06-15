@@ -1,0 +1,33 @@
+
+
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Categories</h5>
+  </div>
+
+  <div class="card-body">
+
+    @for (item of categoryItemes; track item.id) {
+
+      <div class="form-check mb-3">
+
+        <input
+          class="form-check-input"
+          type="checkbox"
+          [id]="'cat-' + item.id"
+          [value]="item.id"
+          (change)="onCheckChange($event, item.id)">
+
+        <label
+          class="form-check-label"
+          [for]="'cat-' + item.id">
+          {{ item.name }}
+        </label>
+
+      </div>
+
+    }
+
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <div class="w-75 mx-auto">
+    <h1>Register</h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register(registerForm)">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input formControlName="name" type="text" id="name" class="form-control" />
+
+        @if (registerForm.get('name')?.errors && registerForm.get('name')?.touched) {
+          <div class="alert alert-danger">
+            @if (registerForm.get('name')?.errors?.['required']) {
+              <p class="m-0">Required name</p>
+            }
+
+            @if (registerForm.get('name')?.errors?.['minlength']) {
+              <p class="m-0">must be at least 3 char</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- <div class="form-group">
+        <label for="email">Email</label>
+        <input formControlName="email" type="email" id="email" class="form-control" />
+
+        @if (registerForm.get('email')?.errors && registerForm.get('email')?.touched) {
+          <div class="alert alert-danger">
+            @if (registerForm.get('email')?.errors?.['required']) {
+              <p class="m-0">Required email</p>
+            }
+
+            @if (registerForm.get('email')?.errors?.['email']) {
+              <p class="m-0">email not valid</p>
+            }
+          </div>
+        }
+      </div> -->
+
+      <div class="form-group">
+        <label for="password">password</label>
+        <input formControlName="password" type="password" id="password" class="form-control" />
+
+        @if (registerForm.get('password')?.errors && registerForm.get('password')?.touched) {
+          <div class="alert alert-danger">
+            @if (registerForm.get('password')?.errors?.['required']) {
+              <p class="m-0">Required password</p>
+            }
+          </div>
+        }
+      </div>
+
+      <button class="btn btn-info d-block ms-auto mt-2">
+        @if (isLoading) {
+          <i class="fa fa-spin fa-spinner"></i>
+        }
+        @if (!isLoading) {
+          <span>Register</span>
+        }
+      </button>
+    </form>
+
+    @if (apiError != ' ') {
+      <div class="alert alert-danger">
+        <p>{{ apiError }}</p>
+      </div>
+    }
+  </div>
+</div>
